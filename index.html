@@ -41,7 +41,7 @@ body[data-theme="kitchen"]{--accent:#ffb35c;--accent-ink:#2a1700;--accent-soft:#
 body[data-theme="doors"]{--accent:#b794ff;--accent-ink:#1d0f3a;--accent-soft:#b794ff1a;--accent-line:#b794ff40;--accent-glow:#b794ff30}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:var(--scheme);background:var(--bg)}
+html{color-scheme:var(--scheme);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   margin:0;min-height:100dvh;
   font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
@@ -623,6 +623,26 @@ html.k-kurumsal .pf-set input,html.k-kurumsal .pf-set select{background-color:#f
   .pf-topbar{margin:0 -12mm 0}
 }
 .pf-totals{width:285px}.pf-grand #pfGrandLabel{white-space:nowrap;font-size:11.5px}
+
+/* ---------- v2.8.2 — iPhone uyumu ve tipografi oranları ---------- */
+.quote-print-form,.quote-print-form *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Yazı ölçeği: 9.5 (etiket) · 10.5 (metin) · 12 (vurgulu) · 18–21 (başlık) */
+.pf-table{font-size:10.5px}
+.pf-table th{font-size:9.5px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 8px}
+.pf-table td{font-size:10.5px}
+.pf-customer{font-size:10.5px;padding-top:24px}
+.pf-customer:before,.pf-notes strong{font-size:9.5px;letter-spacing:.9px}
+.pf-cust-row .k{font-size:10px}
+.pf-notes{font-size:10.5px}
+.pf-notes strong{margin-bottom:6px}
+.pf-notes li{margin:3px 0}
+.pf-totals{font-size:10.5px}
+.pf-totals-row span:first-child{white-space:nowrap}
+.pf-sign{font-size:10.5px}
+.pf-sign small{font-size:9.5px}
+.pf-meta{font-size:10.5px}
+.pf-title p{font-size:10.5px}
+.pf-firm{font-size:9.5px}
 </style>
 </head>
 <body data-theme="wardrobe">
@@ -783,9 +803,9 @@ html.k-kurumsal .pf-set input,html.k-kurumsal .pf-set select{background-color:#f
 
     <!-- KALEM TABLOSU -->
     <table class="pf-table">
-      <colgroup><col style="width:5%"><col style="width:21%"><col style="width:11%"><col style="width:17%"><col style="width:8%"><col style="width:22%"><col style="width:16%"></colgroup>
+      <colgroup><col style="width:5%"><col style="width:20%"><col style="width:12%"><col style="width:17%"><col style="width:9%"><col style="width:22%"><col style="width:15%"></colgroup>
       <thead>
-        <tr><th>#</th><th>Mobilya kalemi</th><th>Malzeme</th><th>Ölçü / uzunluk</th><th>Adet</th><th>Detaylar / donanım</th><th class="r">Tutar</th></tr>
+        <tr><th>#</th><th>Kalem</th><th>Malzeme</th><th>Ölçü</th><th>Adet</th><th>Detay / donanım</th><th class="r">Tutar</th></tr>
       </thead>
       <tbody id="pfTableBody"></tbody>
     </table>
