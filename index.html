@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="t-light k-kurumsal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e14">
-<title>ACANLAR MOBİLYA DEKORASYON - Fiyat Teklif Programı v2.7</title>
+<meta name="theme-color" content="#c8102e">
+<title>ACANLAR MOBİLYA DEKORASYON - Fiyat Teklif Programı v2.8</title>
 <!-- OKUNAKLI WEBFONT ENTEGRASYONU -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 
 <style>
 /* =========================================================
@@ -28,6 +28,9 @@
   --danger:#ff6b6b; --danger-soft:#ff6b6b17;
   --ok:#4ade80; --warn:#fbbf24;
   --brand:#e5484d;
+  --scheme:dark; --bar-bg:#0a0e14cc; --card-end:#111720; --card-shadow:0 1px 0 #ffffff08 inset,0 10px 30px #0000004d;
+  --placeholder:#5d6a7c; --focus-bg:#0c1118; --strong:#fff; --tint:#ffffff08; --tint-2:#ffffff14;
+  --warn-ink:#fcd68a; --warn-ink-2:#fdba8c; --tab-active:var(--surface-3); --tab-shadow:0 6px 18px #0006,0 0 0 1px #ffffff08 inset;
   --radius:18px; --radius-sm:12px;
   --dock-h:84px;
 
@@ -38,7 +41,7 @@ body[data-theme="kitchen"]{--accent:#ffb35c;--accent-ink:#2a1700;--accent-soft:#
 body[data-theme="doors"]{--accent:#b794ff;--accent-ink:#1d0f3a;--accent-soft:#b794ff1a;--accent-line:#b794ff40;--accent-glow:#b794ff30}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark;background:var(--bg)}
+html{color-scheme:var(--scheme);background:var(--bg)}
 body{
   margin:0;min-height:100dvh;
   font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
@@ -62,7 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:10px max(14px,env(safe-area-inset-left)) 10px max(14px,env(safe-area-inset-right));
   padding-top:calc(10px + env(safe-area-inset-top,0px));
-  background:#0a0e14cc;backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
+  background:var(--bar-bg);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
   border-bottom:1px solid var(--line);
 }
 .appbar-inner{max-width:1240px;margin:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -103,9 +106,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:14px 12px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .card{
-  background:linear-gradient(180deg,var(--surface),#111720);
+  background:linear-gradient(180deg,var(--surface),var(--card-end));
   border:1px solid var(--line);border-radius:var(--radius);padding:16px;
-  box-shadow:0 1px 0 #ffffff08 inset,0 10px 30px #0000004d;
+  box-shadow:var(--card-shadow);
 }
 .section-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .section-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.1px;color:var(--text)}
@@ -136,8 +139,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cloud-status{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5;overflow-wrap:anywhere;display:flex;gap:7px;align-items:flex-start}
 .cloud-status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6;margin-top:5px;flex-shrink:0}
 #cloudConflict,#priceBasis{font-size:12px;padding:10px 12px;border-radius:12px;margin-top:10px;line-height:1.6}
-#cloudConflict{background:#fbbf2414;color:#fcd68a;border:1px solid #fbbf2433}
-#priceBasis{background:#fb923c14;color:#fdba8c;border:1px solid #fb923c33}
+#cloudConflict{background:#fbbf2414;color:var(--warn-ink);border:1px solid #fbbf2433}
+#priceBasis{background:#fb923c14;color:var(--warn-ink-2);border:1px solid #fb923c33}
 #cloudConflict .btn,#priceBasis .btn{font-size:11px;padding:6px 10px;margin:4px 4px 0 0}
 
 /* ---------- MODÜL SEKMELERİ ---------- */
@@ -150,10 +153,10 @@ button,input,select,textarea{font:inherit;color:inherit}
   transition:background .18s,color .18s,border-color .18s,box-shadow .18s;
 }
 #tab-kitchen{--tab:#ffb35c}#tab-doors{--tab:#b794ff}
-.tab-btn:hover{color:var(--text-2);background:#ffffff06}
-.tab-icon{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:#ffffff08;transition:inherit}
+.tab-btn:hover{color:var(--text-2);background:var(--tint)}
+.tab-icon{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--tint);transition:inherit}
 .tab-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tab-btn.active{color:var(--text);background:var(--surface-3);border-color:#ffffff14;box-shadow:0 6px 18px #0006,0 0 0 1px #ffffff08 inset}
+.tab-btn.active{color:var(--text);background:var(--tab-active);border-color:var(--line-2);box-shadow:var(--tab-shadow)}
 .tab-btn.active .tab-icon{background:var(--tab);color:#0a0e14;box-shadow:0 0 18px color-mix(in srgb,var(--tab) 45%,transparent)}
 
 /* ---------- FORM ALANLARI ---------- */
@@ -166,14 +169,14 @@ input,select{
   background:var(--bg-2);border:1px solid var(--line-2);color:var(--text);
   font-size:15px;font-weight:600;transition:border-color .15s,box-shadow .15s,background .15s;
 }
-input::placeholder{color:#5d6a7c;font-weight:500}
+input::placeholder{color:var(--placeholder);font-weight:500}
 input:hover,select:hover{border-color:var(--line-3)}
-input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background:#0c1118}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background:var(--focus-bg)}
 input:disabled{opacity:.45;cursor:not-allowed}
 select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238693a5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 13px center}
-select option{background:#131a24;color:var(--text)}
+select option{background:var(--surface);color:var(--text)}
 input[type=number]{-moz-appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;padding:0}
@@ -216,7 +219,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .live-preview-box:after{content:'';position:absolute;right:-40px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--accent-glow);filter:blur(40px);pointer-events:none}
 .live-preview-box label{display:block;font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
 .live-meta{font-size:11.5px;color:var(--text-2);font-weight:600;margin-top:4px}
-.live-preview-box .price{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.5px;white-space:nowrap;position:relative;z-index:1}
+.live-preview-box .price{font-size:26px;font-weight:800;color:var(--strong);letter-spacing:-.5px;white-space:nowrap;position:relative;z-index:1}
 
 /* ---------- BUTONLAR ---------- */
 .btn{
@@ -228,9 +231,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px var(--accent-glow)}
 .btn-primary:hover{filter:brightness(1.07)}
 .btn-dark{background:var(--surface-3);color:var(--text);border-color:var(--line-2)}
-.btn-dark:hover{background:#2a3546}
-.btn-light{background:#ffffff0c;color:var(--text-2);border-color:var(--line-2)}
-.btn-light:hover{background:#ffffff14;color:var(--text)}
+.btn-dark:hover{filter:brightness(1.12)}
+.btn-light{background:var(--tint);color:var(--text-2);border-color:var(--line-2)}
+.btn-light:hover{background:var(--tint-2);color:var(--text)}
 .btn-danger{background:var(--danger-soft);color:var(--danger);border-color:#ff6b6b33;padding:6px 11px;font-size:11.5px}
 .btn-danger:hover{background:#ff6b6b26}
 .btn-add{width:100%;margin-top:12px;height:52px;font-size:15px;font-weight:800;border-radius:14px}
@@ -265,13 +268,13 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .dock{
   position:fixed;left:0;right:0;bottom:0;z-index:950;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
-  background:#0b0f16e6;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);
+  background:var(--bar-bg);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);
   border-top:1px solid var(--line-2);
 }
 .dock-inner{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px}
 .dock-total{flex:1;min-width:0}
 .dock-total label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.dock-total .total{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-total .total{font-size:24px;font-weight:800;color:var(--strong);letter-spacing:-.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .print-action{height:50px;padding:0 18px;font-size:14px;font-weight:800;border-radius:14px}
 .dock .icon-btn{width:50px;height:50px;border-radius:14px}
 
@@ -292,7 +295,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .portal-menu-header{padding:11px 14px;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--line)}
 .portal-item{padding:13px 14px;color:var(--text);font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .portal-item:last-child{border-bottom:0}
-.portal-item:hover{background:#ffffff08;color:var(--accent)}
+.portal-item:hover{background:var(--tint);color:var(--accent)}
 .app-footer{text-align:center;padding:6px 10px 4px;font-size:11.5px;color:var(--muted);font-weight:600}
 .app-footer strong{color:var(--text-2)}
 
@@ -348,7 +351,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .app-dialog details{color:var(--text-2)}
 .app-dialog summary{cursor:pointer;color:var(--text-2);font-weight:700}
 .app-dialog pre{background:var(--bg-2)!important;color:var(--text-2);border:1px solid var(--line);font-size:12px}
-.app-dialog code{background:#ffffff10;padding:1px 5px;border-radius:5px}
+.app-dialog code{background:var(--tint-2);padding:1px 5px;border-radius:5px}
 .quote-entry{padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:var(--bg-2);display:flex;justify-content:space-between;gap:10px;align-items:center}
 .quote-entry strong{color:var(--text)}
 .quote-entry small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
@@ -394,87 +397,232 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
+/* ---------- B) AÇIK / FERAH ---------- */
+html.t-light{
+  --scheme:light;
+  --bg:#eef1f5; --bg-2:#f6f8fa; --surface:#ffffff; --surface-2:#f3f5f8; --surface-3:#e9edf2;
+  --line:#0f172a12; --line-2:#0f172a1f; --line-3:#0f172a33;
+  --text:#121a26; --text-2:#3d4a5c; --muted:#6a7687; --placeholder:#9aa4b2; --strong:#0f172a;
+  --danger:#d93636; --danger-soft:#d936360f; --ok:#16a34a; --warn:#d97706;
+  --bar-bg:#ffffffde; --card-end:#ffffff; --card-shadow:0 1px 2px #0f172a0d,0 8px 24px #0f172a0a;
+  --focus-bg:#fff; --tint:#0f172a08; --tint-2:#0f172a10;
+  --warn-ink:#92400e; --warn-ink-2:#9a3412; --tab-active:#ffffff; --tab-shadow:0 2px 8px #0f172a14;
+  --accent:#2563eb; --accent-ink:#fff; --accent-soft:#2563eb12; --accent-line:#2563eb40; --accent-glow:#2563eb22;
+}
+html.t-light body[data-theme="kitchen"]{--accent:#d9730b;--accent-ink:#fff;--accent-soft:#d9730b12;--accent-line:#d9730b40;--accent-glow:#d9730b22}
+html.t-light body[data-theme="doors"]{--accent:#7c3aed;--accent-ink:#fff;--accent-soft:#7c3aed12;--accent-line:#7c3aed40;--accent-glow:#7c3aed20}
+html.t-light #tab-wardrobe{--tab:#2563eb}html.t-light #tab-kitchen{--tab:#e07b12}html.t-light #tab-doors{--tab:#7c3aed}
+html.t-light .tab-btn.active .tab-icon{color:#fff}
+html.t-light .item-box{--red:#2563eb}
+html.t-light .item-box[data-kind="kitchen"]{--red:#c2650a}
+html.t-light .item-box[data-kind="doors"]{--red:#7c3aed}
+html.t-light .price-group-card{--c:#2563eb}
+html.t-light .price-group-card.countertop{--c:#15803d}
+html.t-light .price-group-card.extras{--c:#475569}
+html.t-light .price-group-card.doors{--c:#7c3aed}
+html.t-light .live-preview-box .price{color:var(--accent)}
+html.t-light .logo-box{box-shadow:0 0 0 1px #0f172a14}
+html.t-light .overlay,html.t-light .settings-backdrop{background:#0f172a66}
+html.t-light .btn-primary{box-shadow:0 6px 16px var(--accent-glow)}
+
+
 /* =========================================================
-   PDF / TEKLİF FORMU — ORİJİNAL STİLLER (DEĞİŞTİRİLMEDİ)
+   KONSEPT 3 — ACANLAR KIRMIZISI: logo rengiyle güçlü marka başlığı,
+   beyaz yuvarlak kartlar, büyük toplam
    ========================================================= */
-/* 🖨️ YAZDIRMA MODAL / ÖNİZLEME PENCERESİ */
-.print-modal {
-  position: fixed;
-  inset: 0;
-  background: #fff;
-  z-index: 2000;
-  display: none;
-  flex-direction: column;
-  overflow: auto;
+html.k-kurumsal{
+  --bg:#f4f4f6; --bg-2:#f6f6f8; --surface:#fff; --surface-2:#f3f3f6; --surface-3:#ebebef;
+  --line:#1a1a2410; --line-2:#1a1a241c; --line-3:#1a1a2433;
+  --text:#17171f; --text-2:#41414f; --muted:#767685; --placeholder:#a6a6b3; --strong:#17171f;
+  --card-end:#fff; --card-shadow:0 1px 2px #1a1a240a,0 12px 32px #1a1a240d;
+  --bar-bg:#c8102e; --focus-bg:#fff; --tint:#1a1a2408; --tint-2:#1a1a2410;
+  --red-brand:#c8102e;
+  --accent:#c8102e; --accent-ink:#fff; --accent-soft:#c8102e10; --accent-line:#c8102e44; --accent-glow:#c8102e22;
 }
-.print-modal.open { display: flex; }
-.print-modal-bar {
-  position: sticky;
-  top: 0;
-  background: var(--dark);
-  color: #fff;
-  padding: 12px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 2001;
-  box-shadow: 0 4px 12px #0003;
+html.k-kurumsal body{font-family:'DM Sans',system-ui,sans-serif;background:linear-gradient(#c8102e 0 150px,var(--bg) 150px)}
+html.k-kurumsal .appbar{background:#c8102e;border:0;backdrop-filter:none}
+html.k-kurumsal .brand strong{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:1px;color:#fff}
+html.k-kurumsal .brand small{color:#ffd9de}
+html.k-kurumsal .version-badge{color:#fff}
+html.k-kurumsal .logo-box{box-shadow:0 4px 12px #0003}
+html.k-kurumsal .appbar .icon-btn{background:#ffffff1f;border-color:#ffffff33;color:#fff}
+html.k-kurumsal .appbar .icon-btn.save{background:#fff;color:#c8102e;box-shadow:0 4px 12px #0003}
+html.k-kurumsal .cloud-indicator .cloud-led{border-color:#c8102e}
+html.k-kurumsal .card{border-radius:22px;border:0}
+html.k-kurumsal .section-head h2{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800}
+html.k-kurumsal .step{border-radius:50%;background:#c8102e;color:#fff;border:0}
+html.k-kurumsal .quote-pill{background:#c8102e;color:#fff;border:0}
+html.k-kurumsal .customer-chip{border:0;background:var(--surface-2)}
+html.k-kurumsal .customer-chip .avatar{background:#c8102e14;color:#c8102e}
+html.k-kurumsal .tab-container{background:var(--surface-2);border:0;border-radius:18px}
+html.k-kurumsal .tab-btn{border-radius:14px;flex-direction:column}
+html.k-kurumsal .tab-btn.active{background:#fff;color:var(--text);box-shadow:0 4px 14px #1a1a2414;border-color:transparent}
+html.k-kurumsal #tab-wardrobe,html.k-kurumsal #tab-kitchen,html.k-kurumsal #tab-doors{--tab:#c8102e}
+html.k-kurumsal .tab-btn.active .tab-icon{background:#c8102e;color:#fff;box-shadow:0 4px 12px #c8102e44}
+html.k-kurumsal input,html.k-kurumsal select{border-radius:14px;background-color:var(--surface-2);border-color:transparent}
+html.k-kurumsal input:focus,html.k-kurumsal select:focus{background-color:#fff;border-color:#c8102e}
+html.k-kurumsal .feature-group .field,html.k-kurumsal .toggle-box{border:0;background:var(--surface-2)}
+html.k-kurumsal .btn-counter{background:#fff;border:0;box-shadow:0 1px 3px #1a1a2420;border-radius:50%}
+html.k-kurumsal .live-preview-box{background:#17171f;border:0;border-radius:18px}
+html.k-kurumsal .live-preview-box:after{background:#c8102e66}
+html.k-kurumsal .live-preview-box label{color:#ff8c9b}
+html.k-kurumsal .live-meta{color:#c9c9d3}
+html.k-kurumsal .live-preview-box .price{color:#fff;font-family:'Montserrat',sans-serif}
+html.k-kurumsal .btn-primary{border-radius:16px;box-shadow:0 8px 20px #c8102e33}
+html.k-kurumsal .item-box{border:0;background:var(--surface-2);border-radius:16px}
+html.k-kurumsal .item-box:before{display:none}
+html.k-kurumsal .item-box{--red:#c8102e}
+html.k-kurumsal .summary-card{border:0;background:var(--surface-2);border-radius:14px}
+html.k-kurumsal .dock{background:#fff;border-top:0;box-shadow:0 -10px 30px #1a1a2414}
+html.k-kurumsal .dock-total .total{font-family:'Montserrat',sans-serif;color:#c8102e}
+html.k-kurumsal .dock .print-action{border-radius:16px}
+html.k-kurumsal .dock .icon-btn{border-radius:16px;background:var(--surface-2);border:0}
+html.k-kurumsal .portal-btn{border:0;border-radius:16px;background:#fff;box-shadow:var(--card-shadow)}
+html.k-kurumsal .panel-drawer,html.k-kurumsal .settings-drawer{border:0;background:#fff}
+html.k-kurumsal .drawer-head{background:#fff}
+html.k-kurumsal .price-group-card{border:0;border-radius:16px;background:var(--surface-2);border-top:0;border-left:4px solid var(--c)}
+html.k-kurumsal .price-group-card{--c:#c8102e}html.k-kurumsal .price-group-card.countertop{--c:#1f7a4d}html.k-kurumsal .price-group-card.extras{--c:#55556a}html.k-kurumsal .price-group-card.doors{--c:#7a3fb0}
+html.k-kurumsal .price-row input{background-color:#fff}
+html.k-kurumsal .drawer-body .actions{background:linear-gradient(transparent,#fff 30%)}
+
+html.k-kurumsal body[data-theme]{--accent:#c8102e;--accent-ink:#fff;--accent-soft:#c8102e10;--accent-line:#c8102e44;--accent-glow:#c8102e22}
+html.k-kurumsal .door-row{border:0;background:var(--surface-2)}
+html.k-kurumsal .door-row input,html.k-kurumsal .toggle-box select{background-color:#fff}
+html.k-kurumsal #doorBreakdown:not(:empty){border:0;background:var(--surface-2)}
+.pf-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf-set .wide{grid-column:1/-1}
+.pf-set input,.pf-set select{height:42px;font-size:14px}
+.price-group-card.pdfprofile{--c:#1f2430}
+html.k-kurumsal .price-group-card.pdfprofile{--c:#c8102e}
+html.k-kurumsal .pf-set input,html.k-kurumsal .pf-set select{background-color:#fff}
+
+/* =========================================================
+   PDF / TEKLİF FORMU — v2.8 (A4, yazdırma dostu, Acanlar kırmızısı)
+   ========================================================= */
+.print-modal{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;overflow:auto;background:#e9e9ee;color-scheme:light;color:#1f2430}
+.print-modal.open{display:flex}
+.print-modal-bar{position:sticky;top:0;z-index:2001;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:#c8102e;color:#fff;box-shadow:0 4px 14px #0003}
+.print-modal-bar strong{font-size:14px;font-weight:800}
+.pm-actions{display:flex;gap:8px}
+.print-modal-bar .btn-primary{background:#fff;color:#c8102e;box-shadow:none;border-radius:12px}
+.print-modal-bar .btn-light{background:#ffffff26;color:#fff;border-color:#ffffff40;border-radius:12px;width:42px;padding:0}
+.pf-stage{padding:16px 8px 40px;display:flex;justify-content:center}
+
+.quote-print-form{
+  width:794px;min-height:1080px;flex:none;background:#fff;color:#1f2430;
+  font-family:'Inter',system-ui,Arial,sans-serif;font-size:11px;line-height:1.45;
+  padding:0 40px 28px;box-shadow:0 10px 40px #0002;position:relative;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
+.pf-topbar{height:8px;margin:0 -40px 22px;background:#c8102e}
 
-/* 🖨️ A4 DÜZENİ VE YAZDIRMA */
-.quote-print-form {
-  width: 100%;
-  max-width: 800px;
-  margin: 20px auto;
-  background: #fff;
-  padding: 20px;
-  color: #1e293b;
-  font-family: 'Inter', system-ui, Arial, sans-serif;
+.pf-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:16px;border-bottom:1.5px solid #1f2430;margin-bottom:16px}
+.pf-brand-group{display:flex;align-items:center;gap:14px}
+.pf-logo-box{width:70px;height:70px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pf-logo-img{max-width:100%;max-height:100%;object-fit:contain}
+.pf-title h2{margin:0;font-size:18px;font-weight:900;color:#1f2430;letter-spacing:.2px}
+.pf-title p{margin:3px 0 0;font-size:10.5px;color:#5b6170}
+.pf-doc{text-align:right}
+.pf-doc-title{font-size:20px;font-weight:900;color:#c8102e;letter-spacing:1.5px;margin-bottom:6px}
+.pf-meta{border-collapse:collapse;margin-left:auto;font-size:10.5px}
+.pf-meta th{text-align:right;font-weight:600;color:#6b7080;padding:1px 10px 1px 0}
+.pf-meta td{text-align:right;font-weight:700;color:#1f2430;padding:1px 0;white-space:nowrap}
+
+.pf-customer{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding:10px 14px;margin-bottom:16px;border:1px solid #dfe1e6;border-left:3px solid #c8102e;border-radius:4px;background:#fafafb}
+.pf-cust-row{display:flex;gap:8px;min-width:0}
+.pf-cust-row .k{flex:0 0 86px;color:#6b7080;font-weight:600}
+.pf-cust-row .v{font-weight:700;color:#1f2430;overflow-wrap:break-word;min-width:0}
+
+.pf-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:16px;font-size:10.5px}
+.pf-table th{background:#f1f2f4;color:#1f2430;font-weight:800;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:7px 8px;border-top:1.5px solid #1f2430;border-bottom:1.5px solid #1f2430}
+.pf-table th.r{text-align:right}
+.pf-table td{padding:8px;border-bottom:1px solid #e3e5e9;vertical-align:top;overflow-wrap:break-word;word-break:normal;hyphens:auto}
+.pf-table td:first-child{color:#8a8f9c;font-weight:700}
+.pf-table td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.pf-table tr{break-inside:avoid;page-break-inside:avoid}
+.pf-detail-line{padding:1px 0;line-height:1.45;color:#3c4250}
+.pf-detail-line+.pf-detail-line{border-top:1px dotted #d4d7dd}
+
+.pf-summary{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;break-inside:avoid;page-break-inside:avoid}
+.pf-notes{flex:1;font-size:10px;color:#3c4250;line-height:1.55}
+.pf-notes strong{display:block;font-size:10.5px;color:#1f2430;margin-bottom:4px}
+.pf-notes ul{margin:0;padding-left:15px}
+.pf-notes li{margin:2px 0}
+.pf-totals{width:260px;flex-shrink:0;font-size:10.5px}
+.pf-totals-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #eceef1;font-weight:600;color:#3c4250}
+.pf-totals-row span:last-child{white-space:nowrap;font-weight:700;color:#1f2430}
+.pf-totals-row.pf-sub{color:#1f2430}
+.pf-grand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:9px 12px;border:2px solid #c8102e;border-radius:4px;color:#c8102e;font-weight:900;font-size:12px}
+.pf-grand #pfGrandTotal{font-size:17px;white-space:nowrap}
+
+.pf-footer{display:flex;justify-content:space-between;margin-top:54px;break-inside:avoid;page-break-inside:avoid}
+.pf-sign{width:190px;border-top:1px solid #1f2430;padding-top:5px;text-align:center;font-size:10px;font-weight:800}
+.pf-sign span,.pf-sign small{display:block}
+.pf-sign small{font-weight:500;color:#6b7080;margin-top:1px}
+
+.pf-firm{margin-top:26px;padding-top:9px;border-top:1px solid #dfe1e6;font-size:9.5px;color:#5b6170;text-align:center;line-height:1.7}
+.pf-firm b{color:#1f2430;font-weight:700}
+.pf-firm .sep{color:#c8102e;margin:0 6px}
+
+@media print{
+  @page{size:A4;margin:10mm 0 10mm 0}
+  html,body{background:#fff!important;color-scheme:light;padding:0!important;margin:0!important}
+  body>*:not(#printModal){display:none!important}
+  .print-modal,.print-modal.open{display:block!important;position:static!important;overflow:visible!important;background:#fff!important}
+  .print-modal-bar{display:none!important}
+  .pf-stage{display:block;padding:0}
+  .quote-print-form{width:auto;min-height:0;box-shadow:none;padding:0 12mm;zoom:1!important}
+  .pf-topbar{margin:0 -12mm 18px;height:8px}
+  .pf-totals-row[hidden],[hidden]{display:none!important}
 }
+.pf-firm .part{white-space:nowrap;display:inline-block}
 
-@media print {
-  @page { size: A4; margin: 10mm; }
-  body * { visibility: hidden !important; }
-  .print-modal-bar { display: none !important; }
-  .print-modal, .print-modal * { visibility: visible !important; }
-  .print-modal { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; background: #fff !important; }
-  .quote-print-form { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+/* ---------- v2.8.1 — görsel zenginleştirme (renkli ama yazdırma dostu) ---------- */
+.quote-print-form{padding-bottom:0}
+.pf-topbar{height:6px;margin-bottom:0}
+.pf-header{margin:0 -40px 18px;padding:20px 40px 18px;border-bottom:0;
+  background:linear-gradient(115deg,#fbeef0 0%,#fff6f7 55%,#f6f7f9 100%);position:relative}
+.pf-header:after{content:'';position:absolute;left:40px;right:40px;bottom:0;height:2px;background:linear-gradient(90deg,#c8102e 0 90px,#1f2430 90px)}
+.pf-logo-box{width:74px;height:74px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 2px 8px #c8102e1f,0 0 0 1px #c8102e1a}
+.pf-title h2{font-size:19px}
+.pf-title p{color:#8a3a46}
+.pf-doc-title{font-size:21px;letter-spacing:2px}
+.pf-meta{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #e8d5d8;border-collapse:separate;padding:6px 10px}
+.pf-meta th{color:#9a7d82}
+
+.pf-customer{position:relative;border:0;border-radius:8px;background:#f6f7f9;padding:22px 14px 10px;border-left:4px solid #c8102e}
+.pf-customer:before{content:'MÜŞTERİ BİLGİLERİ';position:absolute;top:7px;left:14px;font-size:8.5px;font-weight:800;letter-spacing:1.2px;color:#c8102e}
+
+.pf-table{border-radius:8px;overflow:hidden}
+.pf-table th{background:#1f2430;color:#fff;border-top:0;border-bottom:3px solid #c8102e;padding:8px}
+.pf-table tbody tr:nth-child(even) td{background:#f8f8fa}
+.pf-table td:first-child{color:#c8102e;font-weight:800}
+.pf-table td:nth-child(2) strong{color:#1f2430}
+.pf-table tbody tr:last-child td{border-bottom:2px solid #1f2430}
+
+.pf-notes{background:#f6f7f9;border-radius:8px;padding:11px 14px;border-left:4px solid #1f2430}
+.pf-notes strong{font-size:8.5px;font-weight:800;letter-spacing:1.2px;color:#1f2430;text-transform:uppercase}
+.pf-notes li::marker{color:#c8102e}
+.pf-totals{background:#fff;border:1px solid #e6e7eb;border-radius:8px;padding:6px 12px 12px}
+.pf-grand{background:#c8102e;color:#fff;border:0;border-radius:6px;margin:10px -4px 0;padding:11px 14px;box-shadow:0 3px 10px #c8102e33}
+.pf-grand #pfGrandTotal{font-size:18px}
+
+.pf-footer{margin-top:46px}
+.pf-sign{width:210px;border-top:2px solid #1f2430;padding-top:6px}
+.pf-sign small{color:#9a7d82}
+
+.pf-firm{margin:28px -40px 0;padding:12px 40px 14px;border-top:3px solid #c8102e;background:#1f2430;color:#d6d8de}
+.pf-firm b{color:#fff}
+.pf-firm .sep{color:#ff6b7d}
+.pf-endbar{height:6px;margin:0 -40px;background:#c8102e}
+
+@media print{
+  .pf-header,.pf-firm{margin-left:-12mm;margin-right:-12mm;padding-left:12mm;padding-right:12mm}
+  .pf-header:after{left:12mm;right:12mm}
+  .pf-topbar{margin:0 -12mm 0}
 }
-
-.pf-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--red); padding-bottom: 10px; margin-bottom: 14px; }
-.pf-brand-group { display: flex; align-items: center; gap: 12px; }
-.pf-logo-box { width: 65px; height: 65px; display: flex; align-items: center; justify-content: center; }
-.pf-logo-img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.pf-title h2 { margin: 0; font-size: 17px; font-weight: 900; color: #0f172a; letter-spacing: 0.3px; }
-.pf-title p { margin: 2px 0 0; font-size: 10px; color: #475569; font-weight: 500; }
-.pf-meta { text-align: right; font-size: 10px; color: #334155; font-weight: 500; }
-
-.pf-customer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; font-size: 11px; }
-
-.pf-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10px; }
-.pf-table th { background: #1e2430; color: #fff; padding: 7px 9px; text-align: left; font-weight: 700; }
-.pf-table td { padding: 7px 9px; border-bottom: 1px solid #e2e8f0; font-weight: 500; }
-.pf-table tr:nth-child(even) { background: #f8fafc; }
-
-.pf-summary { display: flex; justify-content: space-between; gap: 14px; margin-top: 8px; }
-.pf-notes { flex: 1; font-size: 9px; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; line-height: 1.5; }
-.pf-notes ul { margin: 3px 0 0 12px; padding: 0; }
-.pf-totals { width: 230px; font-size: 10px; }
-.pf-totals-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; }
-.pf-totals-row.grand { border-bottom: none; border-top: 2px solid #0f172a; font-weight: 900; font-size: 13px; color: var(--red); padding-top: 4px; margin-top: 2px; }
-
-.pf-footer { margin-top: 30px; display: flex; justify-content: space-between; text-align: center; font-size: 10px; }
-.pf-sign { width: 160px; border-top: 1px solid #000; padding-top: 4px; font-weight: 700; }
-
-.pf-table td {overflow-wrap:anywhere;vertical-align:top}.pf-detail-line{padding:2px 0;line-height:1.5}.pf-detail-line+.pf-detail-line{border-top:1px solid #e2e8f0}.pf-table tr{break-inside:avoid}
-@media print{body{padding-bottom:0}#toast,.app-dialog{display:none!important}.pf-totals-row[hidden]{display:none!important}}
-@media print{body{background:#fff!important}.header{border:0}.pf-table,.pf-totals{color:#1e293b}}
-/* Önizleme penceresi koyu temadan etkilenmesin */
-.print-modal{color-scheme:light;color:#1e293b}
-.print-modal-bar{background:#131a24;border-bottom:1px solid #ffffff14}
-.print-modal-bar .btn-primary{background:#e5484d;color:#fff;box-shadow:none}
-.print-modal-bar .btn-light{background:#ffffff14;color:#e9eef5;border-color:#ffffff22}
-@media print{html,body{background:#fff!important;color-scheme:light}}
+.pf-totals{width:285px}.pf-grand #pfGrandLabel{white-space:nowrap;font-size:11.5px}
 </style>
 </head>
 <body data-theme="wardrobe">
@@ -484,7 +632,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
   <div class="appbar-inner">
     <a class="brand-link acanlar-home-link" href="https://slatrap-alt.github.io/portal/" aria-label="Acanlar Portal ana sayfasına dön" title="Acanlar Portal ana sayfasına dön">
       <span class="logo-box"><img src="logo.jpg" class="logo-img" alt="ACANLAR MOBİLYA"></span>
-      <h1 class="brand"><strong>ACANLAR</strong><small>Fiyat Teklif · <span class="version-badge">v2.7</span></small></h1>
+      <h1 class="brand"><strong>ACANLAR</strong><small>Fiyat Teklif · <span class="version-badge">v2.8</span></small></h1>
     </a>
     <div class="appbar-actions">
       <button class="icon-btn cloud-indicator" id="cloudAccount" data-state="offline" onclick="accountAction()" title="Buluta bağlan" aria-label="Buluta bağlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-9.9A6 6 0 0 1 17.6 7a5.5 5.5 0 0 1 .9 11H7Z"/></svg><span class="cloud-led" aria-hidden="true"></span></button>
@@ -576,7 +724,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
     </div>
   </div>
   <footer class="app-footer no-print">
-    Acanlar Mobilya Fiyat Hesaplama Programı / <strong>Mesut ACAN</strong> • v2.7
+    Acanlar Mobilya Fiyat Hesaplama Programı / <strong>Mesut ACAN</strong> • v2.8
   </footer>
  </div>
 </main>
@@ -593,83 +741,80 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
   </div>
 </div>
 
-<!-- 4. PWA / IPHONE UYUMLU TAM EKRAN YAZDIRMA ÖNİZLEME PENCERESİ (MODAL) -->
+<!-- 4. YAZDIRMA / PDF ÖNİZLEME PENCERESİ (PWA / iPhone uyumlu) -->
 <div class="print-modal" id="printModal">
   <div class="print-modal-bar">
-    <strong style="font-size:14px;">📄 Teklif Formu Önizleme</strong>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-primary" onclick="executeNativePrint()">🖨️ Şimdi Yazdır / PDF</button>
-      <button class="btn btn-light" onclick="closePrintModal()">✕ Kapat</button>
+    <strong>Teklif formu önizleme</strong>
+    <div class="pm-actions">
+      <button class="btn btn-primary" onclick="executeNativePrint()">Yazdır / PDF kaydet</button>
+      <button class="btn btn-light" onclick="closePrintModal()" aria-label="Önizlemeyi kapat">✕</button>
     </div>
   </div>
 
+  <div class="pf-stage">
   <div class="quote-print-form" id="printSection">
+    <div class="pf-topbar"></div>
+
     <div class="pf-header">
       <div class="pf-brand-group">
-        <div class="pf-logo-box">
-          <img src="logo.jpg" class="pf-logo-img" alt="ACANLAR MOBİLYA">
-        </div>
+        <div class="pf-logo-box"><img src="logo.jpg" class="pf-logo-img" alt="ACANLAR MOBİLYA"></div>
         <div class="pf-title">
           <h2>ACANLAR MOBİLYA DEKORASYON</h2>
-          <p>Özel İmalat, Tasarım & Dekorasyon Hizmetleri • v2.7</p>
+          <p>Özel İmalat, Tasarım &amp; Dekorasyon Hizmetleri</p>
         </div>
       </div>
-      <div class="pf-meta">
-        <div><strong>Teklif Tarihi:</strong> <span id="pfDate">28.09.2026</span></div>
-        <div><strong>Teklif No:</strong> #ACN-<span id="pfNo">1042</span></div>
+      <div class="pf-doc">
+        <div class="pf-doc-title">FİYAT TEKLİFİ</div>
+        <table class="pf-meta">
+          <tr><th>Teklif no</th><td><span id="pfNo">—</span></td></tr>
+          <tr><th>Tarih</th><td><span id="pfDate">—</span></td></tr>
+          <tr id="pfValidRow"><th>Geçerlilik</th><td><span id="pfValid">—</span></td></tr>
+        </table>
       </div>
     </div>
 
-    <!-- MÜŞTERİ BİLGİ ALANI -->
-    <div class="pf-customer">
-      <div><strong>Sayın / Müşteri:</strong> <span id="pfCustomerName">Müşteri Belirtilmedi</span></div>
-      <div><strong>Telefon:</strong> <span id="pfCustomerPhone">-</span></div>
-      <div><strong>Proje / Konum:</strong> <span id="pfCustomerProject">Genel Mobilya İmalatı</span></div>
-      <div><strong>Açıklama:</strong> <span id="pfCustomerNotes">-</span></div>
+    <!-- MÜŞTERİ BİLGİLERİ -->
+    <div class="pf-customer" id="pfCustomerBox">
+      <div class="pf-cust-row" id="pfRowName"><span class="k">Sayın</span><span class="v" id="pfCustomerName">-</span></div>
+      <div class="pf-cust-row" id="pfRowPhone"><span class="k">Telefon</span><span class="v" id="pfCustomerPhone">-</span></div>
+      <div class="pf-cust-row" id="pfRowProject"><span class="k">Proje / konum</span><span class="v" id="pfCustomerProject">-</span></div>
+      <div class="pf-cust-row" id="pfRowNotes"><span class="k">Açıklama</span><span class="v" id="pfCustomerNotes">-</span></div>
     </div>
 
-    <!-- KALEM DETAY TABLOSU -->
+    <!-- KALEM TABLOSU -->
     <table class="pf-table">
+      <colgroup><col style="width:5%"><col style="width:21%"><col style="width:11%"><col style="width:17%"><col style="width:8%"><col style="width:22%"><col style="width:16%"></colgroup>
       <thead>
-        <tr>
-          <th style="width:5%">#</th>
-          <th style="width:18%">Mobilya Kalemi</th>
-          <th style="width:10%">Malzeme</th>
-          <th style="width:15%">Ölçü / Uzunluk</th>
-          <th style="width:7%">Adet</th>
-          <th style="width:28%">Detaylar / Donanım</th>
-          <th style="width:17%;text-align:right">Tutar</th>
-        </tr>
+        <tr><th>#</th><th>Mobilya kalemi</th><th>Malzeme</th><th>Ölçü / uzunluk</th><th>Adet</th><th>Detaylar / donanım</th><th class="r">Tutar</th></tr>
       </thead>
-      <tbody id="pfTableBody">
-        <!-- JS ile doldurulacak -->
-      </tbody>
+      <tbody id="pfTableBody"></tbody>
     </table>
 
-    <!-- ÖZET VE ŞARTLAR -->
+    <!-- ŞARTLAR VE TOPLAMLAR -->
     <div class="pf-summary">
       <div class="pf-notes">
-        <strong>Teklif Şartları & Açıklama:</strong>
-        <ul>
-          <li>Kapak değişiminde söküm ve montaj, teklif kaleminde belirtilen hizmet kapsamına göredir.</li>
-          <li>Teklifimiz düzenlenme tarihinden itibaren 15 gün geçerlidir.</li>
-          <li>Üretim onaylanan imalat ölçülerine göre yapılacaktır.</li>
-        </ul>
+        <strong>Teklif şartları</strong>
+        <ul id="pfTerms"></ul>
       </div>
       <div class="pf-totals">
-        <div class="pf-totals-row"><span>Toplam İmalat / Metraj:</span><span id="pfArea">0 m²</span></div>
-        <div class="pf-totals-row"><span>Dolap / Kapak Malzemesi:</span><span id="pfMatTotal">0 TL</span></div>
-        <div class="pf-totals-row"><span>Tezgah Tutarı:</span><span id="pfCountertopTotal">0 TL</span></div>
-        <div class="pf-totals-row"><span>Donanım Ekstraları:</span><span id="pfExtraTotal">0 TL</span></div>
-        <div class="pf-totals-row"><span>Kapak Hizmet Bedeli:</span><span id="pfDoorService">0 TL</span></div>
-        <div class="pf-totals-row grand"><span>GENEL TOPLAM:</span><span id="pfGrandTotal">0 TL</span></div>
+        <div class="pf-totals-row"><span>Toplam imalat / metraj</span><span id="pfArea">0 m²</span></div>
+        <div class="pf-totals-row"><span>Dolap / kapak malzemesi</span><span id="pfMatTotal">0 TL</span></div>
+        <div class="pf-totals-row"><span>Tezgah</span><span id="pfCountertopTotal">0 TL</span></div>
+        <div class="pf-totals-row"><span>Donanım ekstraları</span><span id="pfExtraTotal">0 TL</span></div>
+        <div class="pf-totals-row"><span>Kapak hizmet bedeli</span><span id="pfDoorService">0 TL</span></div>
+        <div class="pf-totals-row pf-sub" id="pfSubRow" hidden><span>Ara toplam (KDV hariç)</span><span id="pfSubTotal">0 TL</span></div>
+        <div class="pf-totals-row pf-sub" id="pfKdvRow" hidden><span id="pfKdvLabel">KDV</span><span id="pfKdvAmount">0 TL</span></div>
+        <div class="pf-grand"><span id="pfGrandLabel">GENEL TOPLAM</span><span id="pfGrandTotal">0 TL</span></div>
       </div>
     </div>
 
     <div class="pf-footer">
-      <div class="pf-sign">ACANLAR MOBİLYA<br>(Kaşe / İmza)</div>
-      <div class="pf-sign">MÜŞTERİ ONAYI<br>(Ad Soyad / İmza)</div>
+      <div class="pf-sign"><span>ACANLAR MOBİLYA</span><small>Kaşe / İmza</small></div>
+      <div class="pf-sign"><span>MÜŞTERİ ONAYI</span><small>Ad Soyad / İmza</small></div>
     </div>
+
+    <div class="pf-firm" id="pfFirm" hidden></div>
+  </div>
   </div>
 </div>
 
@@ -728,6 +873,24 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
       <div class="price-row"><label for="doorMinimum">Minimum hizmet (TL/iş)</label><input id="doorMinimum" type="number" min="0" step="0.01"></div>
       <p class="door-note">Hizmet = söküm/montaj. Bu tutar minimumun altındaysa fark tamamlanır; minimum ayrıca eklenmez. Bir işin tüm kapak ölçülerini aynı kaleme girin.</p>
     </div>
+    <div class="price-group-card pdfprofile" id="pdfProfileCard">
+      <div class="price-group-title"><span>Teklif formu (PDF)</span><span class="price-tag" id="pdfProfileState">Otomatik kaydedilir</span></div>
+      <p class="door-note">Bu bilgiler her PDF teklifin altında ve şartlar bölümünde görünür. Boş bıraktığın alan PDF'te çıkmaz.</p>
+      <div class="pf-set">
+        <label class="field wide"><span>Adres</span><input data-pf="address" type="text" placeholder="Örn: Atatürk Cad. No:12, Atakum / Samsun"></label>
+        <label class="field"><span>Telefon</span><input data-pf="phone" type="text" inputmode="tel" placeholder="0532 ..."></label>
+        <label class="field"><span>E-posta / web</span><input data-pf="mail" type="text" placeholder="info@..."></label>
+        <label class="field wide"><span>Vergi dairesi / no</span><input data-pf="tax" type="text" placeholder="Örn: Atakum VD · 1234567890"></label>
+        <label class="field wide"><span>IBAN</span><input data-pf="iban" type="text" placeholder="TR.."></label>
+        <label class="field"><span>KDV</span><select data-pf="kdvMode"><option value="none">Belirtme</option><option value="dahil">Fiyatlara KDV dahil</option><option value="haric">KDV hariç, ayrıca ekle</option></select></label>
+        <label class="field"><span>KDV oranı (%)</span><input data-pf="kdvRate" type="number" min="0" step="1" value="20"></label>
+        <label class="field"><span>Geçerlilik (gün)</span><input data-pf="validDays" type="number" min="1" step="1" value="15"></label>
+        <label class="field wide"><span>Ödeme şartı</span><input data-pf="pay" type="text" placeholder="Örn: %50 kapora, kalanı teslimde"></label>
+        <label class="field wide"><span>Teslim süresi</span><input data-pf="delivery" type="text" placeholder="Örn: Onaydan itibaren 20 iş günü"></label>
+        <label class="field wide"><span>Garanti</span><input data-pf="warranty" type="text" placeholder="Örn: Donanımlarda 2 yıl garanti"></label>
+      </div>
+    </div>
+
     <div class="actions">
       <button class="btn btn-light" onclick="resetPrices()">Varsayılana dön</button>
       <button class="btn btn-primary" onclick="savePrices()">Fiyatları kaydet</button>
@@ -1056,7 +1219,7 @@ function calculateAndRender() {
       el.innerHTML = `<div class="item-head"><div class="item-no">🛠️ Kapak Değişimi #${idx+1}: ${escapeHtml(x.name)}</div><button class="btn btn-danger" onclick="removeItem(${x.id})">Sil</button></div>
         <div style="font-size:13px"><strong>${escapeHtml(x.material)}</strong> · ${c.area.toFixed(2)} m² · ${x.rows.reduce((n,r)=>n+r.qty,0)} adet</div>
         <div class="door-breakdown">${doorDimensions(x)}<br>${doorDetails(x,c).join('<br>')}</div>
-        <div style="text-align:right;font-weight:800;color:#fff;font-size:16px;margin-top:6px">${money(c.total)}</div>`;
+        <div style="text-align:right;font-weight:800;color:var(--strong);font-size:16px;margin-top:6px">${money(c.total)}</div>`;
       listContainer.appendChild(el);
       sqmSum += c.area; areaSum += c.area; materialTotalSum += c.material;
       printItems.push({id:idx+1,name:x.name,mat:x.material,dimensionText:doorDimensions(x),qtyText:x.rows.reduce((n,r)=>n+r.qty,0)+' ad.',doorInfo:doorDetails(x,c),finalItemTotal:c.total});
@@ -1111,7 +1274,7 @@ function calculateAndRender() {
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px;">
         <div><strong>Malzeme:</strong> ${x.material} | <strong>Ölçü:</strong> ${dimensionText} (${qtyText})</div>
         ${extrasInfo.length > 0 ? `<div style="color:var(--red); font-weight:700;">${extrasInfo.join(" • ")}</div>` : ''}
-        <div style="font-weight:800; color:#fff; font-size:16px;">${money(finalItemTotal)}</div>
+        <div style="font-weight:800; color:var(--strong); font-size:16px;">${money(finalItemTotal)}</div>
       </div>
     `;
     listContainer.appendChild(el);
@@ -1676,5 +1839,116 @@ paintQuoteIdentity();
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer onload="startPricingCloud()" onerror="status('Bulut bağlantısı yüklenemedi. Cihaz kayıtları kullanılabilir.')"></script>
 
+<script>
+/* v2.8 — Teklif formu (PDF) eklentisi: firma bilgileri, KDV, geçerlilik, şartlar,
+   boş alanları gizleme, anlamlı PDF dosya adı, telefonda A4 önizleme. Hesaplamalara dokunmaz. */
+{
+  const PF_KEY = 'acanlar_teklif_profili_v1';
+  const PF_DEFAULT = {address:'',phone:'',mail:'',tax:'',iban:'',kdvMode:'none',kdvRate:20,validDays:15,pay:'',delivery:'',warranty:''};
+  const readProfile = () => { try { return {...PF_DEFAULT, ...JSON.parse(localStorage.getItem(PF_KEY) || 'null')}; } catch (e) { return {...PF_DEFAULT}; } };
+  let profile = readProfile();
+  const $ = id => document.getElementById(id);
+  const txt = id => ($(id)?.value || '').trim();
+  const fmtDate = d => new Date(d).toLocaleDateString('tr-TR');
+
+  /* --- Ayarlar paneli: değerleri doldur ve otomatik kaydet --- */
+  const fields = [...document.querySelectorAll('[data-pf]')];
+  function fillProfileFields() { profile = readProfile(); for (const el of fields) el.value = profile[el.dataset.pf]; }
+  let saveTimer;
+  for (const el of fields) {
+    el.addEventListener('input', () => {
+      let v = el.value;
+      if (el.type === 'number') { v = Number(v); if (!Number.isFinite(v) || v < 0) return; if (el.dataset.pf === 'validDays') v = Math.max(1, Math.round(v)); }
+      profile[el.dataset.pf] = v;
+      try { localStorage.setItem(PF_KEY, JSON.stringify(profile)); } catch (e) {}
+      const st = $('pdfProfileState'); if (st) { st.textContent = 'Kaydedildi ✓'; clearTimeout(saveTimer); saveTimer = setTimeout(() => st.textContent = 'Otomatik kaydedilir', 1800); }
+    });
+  }
+  fillProfileFields();
+
+  /* --- PDF formunu tamamla --- */
+  function li(text) { const el = document.createElement('li'); el.textContent = text; return el; }
+  function enhancePrint() {
+    const p = readProfile();
+    // Teklif no (çift "ACN" düzeltmesi zaten şablonda) ve geçerlilik tarihi
+    const days = Math.max(1, Math.round(Number(p.validDays) || 15));
+    const validUntil = new Date(quoteDate); validUntil.setDate(validUntil.getDate() + days);
+    $('pfValid').textContent = fmtDate(validUntil) + ' tarihine kadar';
+
+    // Müşteri satırları: boş olanları gizle
+    const cust = {pfRowName:'custName', pfRowPhone:'custPhone', pfRowProject:'custProject', pfRowNotes:'custNotes'};
+    const outIds = {pfRowName:'pfCustomerName', pfRowPhone:'pfCustomerPhone', pfRowProject:'pfCustomerProject', pfRowNotes:'pfCustomerNotes'};
+    let anyCust = false;
+    for (const [row, input] of Object.entries(cust)) {
+      const v = txt(input); $(row).hidden = !v; if (v) { $(outIds[row]).textContent = v; anyCust = true; }
+    }
+    $('pfCustomerBox').hidden = !anyCust;
+
+    // KDV
+    const total = Number(lastGrandTotal) || 0;
+    const rate = Math.max(0, Number(p.kdvRate) || 0);
+    $('pfSubRow').hidden = $('pfKdvRow').hidden = true;
+    $('pfGrandLabel').textContent = 'GENEL TOPLAM';
+    $('pfGrandTotal').textContent = money(total);
+    if (p.kdvMode === 'dahil') $('pfGrandLabel').textContent = 'GENEL TOPLAM (KDV dahil)';
+    if (p.kdvMode === 'haric') {
+      const kdv = total * rate / 100;
+      $('pfSubRow').hidden = $('pfKdvRow').hidden = false;
+      $('pfSubTotal').textContent = money(total);
+      $('pfKdvLabel').textContent = `KDV (%${rate})`;
+      $('pfKdvAmount').textContent = money(kdv);
+      $('pfGrandLabel').textContent = 'KDV DAHİL TOPLAM';
+      $('pfGrandTotal').textContent = money(total + kdv);
+    }
+
+    // Şartlar
+    const terms = $('pfTerms'); terms.replaceChildren();
+    if (p.kdvMode === 'dahil') terms.appendChild(li('Fiyatlara KDV dahildir.'));
+    if (p.kdvMode === 'haric') terms.appendChild(li(`Fiyatlara KDV dahil değildir; %${rate} KDV ayrıca gösterilmiştir.`));
+    terms.appendChild(li(`Teklifimiz ${fmtDate(validUntil)} tarihine kadar (${days} gün) geçerlidir.`));
+    terms.appendChild(li('Üretim, onaylanan imalat ölçülerine göre yapılacaktır.'));
+    if (itemsList.some(x => x.type === 'doors')) terms.appendChild(li('Kapak değişiminde söküm ve montaj, teklif kaleminde belirtilen hizmet kapsamına göredir.'));
+    if (p.pay.trim()) terms.appendChild(li('Ödeme: ' + p.pay.trim()));
+    if (p.delivery.trim()) terms.appendChild(li('Teslim: ' + p.delivery.trim()));
+    if (p.warranty.trim()) terms.appendChild(li('Garanti: ' + p.warranty.trim()));
+
+    // Firma alt bilgisi
+    const firm = $('pfFirm'); firm.replaceChildren();
+    const parts = [['', p.address], ['Tel: ', p.phone], ['', p.mail], ['', p.tax], ['IBAN: ', p.iban]].filter(([, v]) => String(v).trim());
+    parts.forEach(([label, v], i) => {
+      const part = document.createElement('span'); part.className = 'part';
+      if (i) { const s = document.createElement('span'); s.className = 'sep'; s.textContent = '•'; part.appendChild(s); }
+      if (label) { const b = document.createElement('b'); b.textContent = label; part.appendChild(b); }
+      part.appendChild(document.createTextNode(String(v).trim())); firm.appendChild(part);
+    });
+    firm.hidden = !parts.length;
+  }
+
+  /* --- PDF dosya adı: "Teklif ACN-20261209-XXXX Ahmet Yilmaz" --- */
+  const baseTitle = document.title;
+  const trMap = {'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U'};
+  function pdfTitle() {
+    const who = (txt('custName') || txt('custProject')).replace(/[çÇğĞıİöÖşŞüÜ]/g, c => trMap[c]).replace(/[^A-Za-z0-9 _.-]/g, '').trim().slice(0, 40);
+    return ['Teklif', quoteNumber, who].filter(Boolean).join(' ');
+  }
+
+  /* --- Telefonda önizlemeyi A4 genişliğinde, ekrana sığacak şekilde küçült --- */
+  function fitPreview() {
+    const form = $('printSection'); if (!form) return;
+    const avail = Math.min(window.innerWidth, document.documentElement.clientWidth) - 16;
+    form.style.zoom = avail < 794 ? String(Math.max(0.3, avail / 794)) : '';
+  }
+  window.addEventListener('resize', () => { if ($('printModal').classList.contains('open')) fitPreview(); });
+
+  const origPrepare = window.preparePrintAndPrint;
+  window.preparePrintAndPrint = function () { origPrepare(); enhancePrint(); fitPreview(); document.title = pdfTitle(); };
+  const origClose = window.closePrintModal;
+  window.closePrintModal = function () { origClose(); document.title = baseTitle; };
+
+  window.addEventListener('beforeprint', () => { calculateAndRender(); enhancePrint(); document.title = pdfTitle(); });
+  window.addEventListener('afterprint', () => { if (!$('printModal').classList.contains('open')) document.title = baseTitle; });
+  window.enhancePrint = enhancePrint;
+}
+</script>
 </body>
 </html>
